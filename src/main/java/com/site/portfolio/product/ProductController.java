@@ -24,7 +24,7 @@ public class ProductController
     private final ProductService productService;
 
     @GetMapping("/create")
-    public String createForm(ProductForm productForm)
+    public String createForm(@ModelAttribute("productForm") ProductForm productForm)
     {
         return "product_form";
     }

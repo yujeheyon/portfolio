@@ -1,6 +1,7 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" isELIgnored="false" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
+<%@ taglib prefix="form" uri="http://www.springframework.org/tags/form" %>
 
 <!DOCTYPE html>
 <html lang="ko">
@@ -21,10 +22,13 @@
         </ul>
     </div>
 
-    <form action="${pageContext.request.contextPath}/review/create/${product.id}" method="post">
+    <form:form action="${pageContext.request.contextPath}/review/create/${product.id}" modelAttribute="reviewForm" method="post">
+        <jsp:include page="/WEB-INF/views/form_errors.jsp">
+            <jsp:param name="formName" value="reviewForm" />
+        </jsp:include>
         <div>
             <textarea class="form-control" name="content" id="content" row="10"></textarea>
         </div>
         <input class="btn btn-outline-secondary" type="submit" value="리뷰 등록">
-    </form>
+    </form:form>
 <%@ include file="../layout/footer.jsp" %>
