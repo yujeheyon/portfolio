@@ -5,9 +5,11 @@ import java.util.Optional;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import com.site.portfolio.DataNotFoundException;
+import com.site.portfolio.user.ProductUser;
 
 import lombok.RequiredArgsConstructor;
 
@@ -19,7 +21,7 @@ public class ProductService
 
     public Page<Product> getList(int page)
     {
-        Pageable pageable = PageRequest.of(page, 10);
+        Pageable pageable = PageRequest.of(page, 10, Sort.by(Sort.Direction.DESC, "id"));
         return this.productRepository.findAll(pageable);
     }
 
@@ -35,12 +37,13 @@ public class ProductService
         }
     }
 
-    public void create(String name, Integer price, String description)
+    public void create(String name, Integer price, String description, ProductUser user)
     {
         Product productValue = new Product();
         productValue.setName(name);
         productValue.setPrice(price);
         productValue.setDescription(description);
+        productValue.setAuthor(user);
         this.productRepository.save(productValue);
     }
 }

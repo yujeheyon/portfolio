@@ -1,7 +1,11 @@
 package com.site.portfolio.user;
 
+import java.util.Optional;
+
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+
+import com.site.portfolio.DataNotFoundException;
 
 import lombok.RequiredArgsConstructor;
 
@@ -20,5 +24,17 @@ public class UserService
         user.setPassword(passwordEncoder.encode(password));
         this.userRepository.save(user);
         return user;
+    }
+
+    public ProductUser getUser(String username)
+    {
+        Optional<ProductUser> productUser = this.userRepository.findByUsername(username);
+        if(productUser.isPresent())
+        {
+            return productUser.get();
+        }else
+        {
+            throw new DataNotFoundException("siteuser not found");
+        }
     }
 }

@@ -1,8 +1,10 @@
 package com.site.portfolio.review;
 
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 import com.site.portfolio.product.Product;
+import com.site.portfolio.user.ProductUser;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -26,7 +28,21 @@ public class Review
     private String content;
 
     private LocalDateTime createDate;
+    private LocalDateTime modifyDate;
 
     @ManyToOne
     private Product product;
+
+    @ManyToOne
+    private ProductUser author;
+
+    public String getformattedCreateDate()
+    {
+        return this.createDate.format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"));
+    }
+
+    public String getformattedModifyDate()
+    {
+        return this.modifyDate.format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"));
+    }
 }

@@ -57,16 +57,16 @@ class PortfolioApplicationTests {
 			"밝기와 색온도를 조절할 수 있어 공부와 업무에 적합한 스마트 스탠드입니다."
 		};
 
-		for(int j = 0; j < 10; j++)
-		{
-			for(int i = 0; i < 10; i++)
-			{
-				String name = names[i];
-				int price = prices[i];
-				String description = descriptions[i];
-				this.productService.create(name, price, description);
-			}
-		}
+		// for(int j = 0; j < 10; j++)
+		// {
+		// 	for(int i = 0; i < 10; i++)
+		// 	{
+		// 		String name = names[i];
+		// 		int price = prices[i];
+		// 		String description = descriptions[i];
+		// 		this.productService.create(name, price, description);
+		// 	}
+		// }
 		// // 상품 1
 		// Product p1 = new Product();
 		// p1.setName("무선 블루투스 이어폰");

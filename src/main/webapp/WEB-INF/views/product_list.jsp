@@ -9,25 +9,30 @@
     <meta charset="utf-8">
     <title>Product List</title>
 <%@ include file="../layout/header.jsp" %>
-    <h1>제품 리스트</h1>
     <table class="table table-hover">
         <thead>
-            <tr>
+            <tr class="text-center">
                 <th>번호</th>
-                <th>제품명</th>
+                <th style="width:50%; text-align: left;">제품명</th>
+                <th>작성자</th>
                 <th>가격</th>
             </tr>
         </thead>
         <tbody>
             <c:forEach var="product" items="${paging.content}" varStatus="loop">
-                <tr>
+                <tr class="text-center">
                     <td>${paging.totalElements - (paging.number * paging.size) - loop.index}</td>
-                    <td>
+                    <td class="text-start">
                         <a href="${ctx}/product/detail/${product.id}">
                             <c:out value="${product.name}" />
                         </a>
                         <c:if test="${fn:length(product.reviewList) > 0}">
                             <span class="text-danger small ms-2">[${fn:length(product.reviewList)}]</span>
+                        </c:if>
+                    </td>
+                    <td>
+                        <c:if test="${product.author != null}">
+                            <c:out value="${product.author.username}" />
                         </c:if>
                     </td>
                     <td>${product.price}</td>

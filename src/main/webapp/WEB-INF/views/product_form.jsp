@@ -10,7 +10,7 @@
     <title>Product Form</title>
 <%@ include file="../layout/header.jsp" %>
     <h1>제품 등록</h1>
-    <form:form action="${pageContext.request.contextPath}/product/create" method="post">
+    <form:form modelAttribute="productForm" method="post">
         <jsp:include page="/WEB-INF/views/form_errors.jsp">
             <jsp:param name="formName" value="productForm" />
         </jsp:include>

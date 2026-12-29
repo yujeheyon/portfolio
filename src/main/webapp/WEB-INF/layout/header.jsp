@@ -3,4 +3,4 @@
 </head>
 <body>
     <%@ include file="../views/navbar.jsp" %>
-    <div class="container">
+    <div class="container my-3">
