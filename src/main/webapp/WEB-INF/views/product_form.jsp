@@ -22,7 +22,7 @@
             <label class="form-label">가격</label>
             <input class="form-control" type="number" name="price" id="price" value="${productForm.price}">
         </div>
-        <div class="form-floating">
+        <div class="mb-3">
             <label class="form-label">제품 설명</label>
             <textarea class="form-control" name="description" id="description" rows="5">${productForm.description}</textarea>
         </div>

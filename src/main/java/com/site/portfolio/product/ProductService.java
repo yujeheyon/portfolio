@@ -46,4 +46,17 @@ public class ProductService
         productValue.setAuthor(user);
         this.productRepository.save(productValue);
     }
+
+    public void modify(Product product, String name, Integer price, String description)
+    {
+        product.setName(name);
+        product.setPrice(price);
+        product.setDescription(description);
+        this.productRepository.save(product);
+    }
+
+    public void delete(Product product)
+    {
+        this.productRepository.delete(product);
+    }
 }

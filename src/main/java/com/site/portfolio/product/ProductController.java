@@ -81,4 +81,34 @@ public class ProductController
         productForm.setDescription(product.getDescription());
         return "product_form";
     }
+
+    @PreAuthorize("isAuthenticated()")
+    @PostMapping("/modify/{id}")
+    public String productModify(@Valid ProductForm productForm, BindingResult bindingResult, Principal principal, @PathVariable("id") Integer id)
+    {
+        if(bindingResult.hasErrors())
+        {
+            return "product_form";
+        }
+        Product product = this.productService.getProduct(id);
+        if(!product.getAuthor().getUsername().equals(principal.getName()))
+        {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "수정권한이 없습니다.");
+        }
+        this.productService.modify(product, productForm.getName(), id, productForm.getDescription());
+        return String.format("redirect:/product/detail/%s", id);
+    }
+
+    @PreAuthorize("isAuthenticated()")
+    @GetMapping("/delete/{id}")
+    public String productDelete(@PathVariable("id") Integer id, Principal principal)
+    {
+        Product product = this.productService.getProduct(id);
+        if(!product.getAuthor().getUsername().equals(principal.getName()))
+        {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "삭제권한이 없습니다.");
+        }
+        this.productService.delete(product);
+        return "redirect:/";
+    }
 }

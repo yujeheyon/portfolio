@@ -28,6 +28,7 @@
     <div class="my-3">
         <c:if test="${pageContext.request.userPrincipal != null and product.author != null and pageContext.request.userPrincipal.name == product.author.username}">
             <a href="${ctx}/product/modify/${product.id}" class="btn btn-outline-secondary">수정</a>
+            <a href="javascript:void(0);" data-uri="${ctx}/product/delete/${product.id}" class="btn btn-outline-secondary delete">삭제</a>
         </c:if>
     </div>
 </div>
@@ -50,6 +51,12 @@
                     <div>${review.formattedCreateDate}</div>
                 </div>
             </div>
+            <div class="my-3">
+                <c:if test="${pageContext.request.userPrincipal != null and review.author != null and pageContext.request.userPrincipal.name == review.author.username}">
+                    <a href="${ctx}/review/modify/${review.id}" class="btn btn-outline-secondary">수정</a>
+                    <a href="javascript:void(0);" data-uri="${ctx}/review/delete/${review.id}" class="btn btn-outline-secondary delete">삭제</a>
+                </c:if>
+            </div>
         </div>
     </c:forEach>
 </div>
@@ -70,4 +77,17 @@
         <input class="btn btn-outline-secondary" type="submit" value="리뷰 등록">
     </form:form>
 </div>
+<script type="text/javascript">
+    const delete_elements = document.getElementsByClassName("delete");
+    Array.from(delete_elements).forEach(function(element)
+    {
+        element.addEventListener('click', function()
+        {
+            if(confirm("정말로 삭제하시겠습니까?"))
+            {
+                location.href = this.dataset.uri;   
+            }
+        });
+    });
+</script>
 <%@ include file="../layout/footer.jsp" %>
